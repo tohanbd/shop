@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tohan — Gadgets & Home Decor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f2342;      /* Deep Navy */
+            --primary-light: #1a3663;
+            --accent: #a66a3f;       /* Warm Wood/Leather */
+            --accent-hover: #8c5630;
+            --bg-cream: #f8f7f4;
+            --surface: #ffffff;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --shadow: 0 10px 30px rgba(15, 35, 66, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Announcement Bar */
+        .top-bar {
+            background: var(--primary);
+            color: #f1f5f9;
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .top-bar span { color: #fbbf24; font-weight: 600; }
+
+        /* Navbar */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+        .logo-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        .logo-sub {
+            font-size: 9.5px;
+            letter-spacing: 1.8px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-top: 3px;
+        }
+
+        nav { display: flex; gap: 24px; align-items: center; }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: var(--accent); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+        .cart-btn {
+            position: relative;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .cart-btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+        .cart-badge {
+            background: var(--accent);
+            color: white;
+            font-size: 12px;
+            padding: 1px 7px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 5% 50px;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 45px;
+            align-items: center;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(166, 106, 63, 0.12);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: 42px;
+            color: var(--primary);
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 17px;
+            margin-bottom: 28px;
+            max-width: 560px;
+        }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 15px;
+            transition: all 0.25s;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+        .stat h3 { font-family: 'Inter', sans-serif; color: var(--primary); font-size: 22px; }
+        .stat p { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+        .hero-visual {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 22px 45px rgba(15, 35, 66, 0.14);
+            background: #e5e7eb;
+            position: relative;
+        }
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            max-height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Section Common */
+        .section {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 5%;
+        }
+        .section-head {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .section-head h2 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .section-head p { color: var(--text-muted); font-size: 16px; }
+
+        /* Controls (Search & Filter) */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 9px 18px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 260px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus { border-color: var(--accent); }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 26px;
+        }
+        .product-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+        .prod-img-wrap {
+            position: relative;
+            height: 230px;
+            background: #f1f5f9;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .prod-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .product-card:hover .prod-img-wrap img { transform: scale(1.06); }
+        .prod-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--accent);
+            color: white;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+        .prod-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .prod-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+        .prod-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .prod-price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .prod-price {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .prod-old {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+        .prod-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: var(--accent); }
+        .btn-view {
+            background: #f1f5f9;
+            color: var(--primary);
+            border: none;
+            padding: 10px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-view:hover { background: #e2e8f0; }
+
+        /* Features */
+        .features-bg { background: var(--surface); }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: var(--bg-cream);
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .feature-card i {
+            font-size: 30px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+        .feature-card h3 { color: var(--primary); margin-bottom: 8px; font-size: 19px; }
+        .feature-card p { color: var(--text-muted); font-size: 14.5px; }
+
+        /* Reviews */
+        .review-card {
+            background: var(--surface);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+        .stars { color: #f59e0b; margin-bottom: 10px; font-size: 14px; }
+        .review-card p { font-size: 14.5px; color: var(--text-dark); margin-bottom: 14px; }
+        .reviewer { font-weight: 700; color: var(--primary); font-size: 14px; }
+
+        /* FAQ */
+        .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 16px 20px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-a {
+            padding: 0 20px 16px;
+            color: var(--text-muted);
+            font-size: 14.5px;
+            display: none;
+        }
+        .faq-item.open .faq-a { display: block; }
+        .faq-item.open .faq-q i { transform: rotate(180deg); }
+
+        /* Cart Drawer */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 35, 66, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: 1500;
+            display: none;
+        }
+        .overlay.active { display: block; }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: var(--surface);
+            z-index: 1600;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s ease;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+        }
+        .cart-drawer.active { right: 0; }
+        .drawer-head {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .drawer-head h3 { color: var(--primary); font-size: 19px; }
+        .close-btn { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+        .cart-empty { text-align: center; color: var(--text-muted); margin-top: 50px; }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+        .ci-info { flex: 1; }
+        .ci-title { font-family: 'Inter', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--primary); }
+        .ci-price { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--accent); font-weight: 700; }
+        .ci-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .qty-btn {
+            width: 24px; height: 24px; border: 1px solid var(--border);
+            background: var(--bg-cream); border-radius: 6px; cursor: pointer; font-weight: 700;
+        }
+
+        .drawer-foot {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fafafa;
+        }
+        .form-group { margin-bottom: 10px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-size: 13.5px;
+            outline: none;
+        }
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .summary-total {
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--primary);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+        .btn-order {
+            width: 100%;
+            background: #1877f2;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-order:hover { background: #1463c9; }
+
+        /* Quick View Modal */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: var(--surface);
+            width: 92%;
+            max-width: 720px;
+            border-radius: 20px;
+            z-index: 1700;
+            display: none;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+        .modal.active { display: grid; grid-template-columns: 1fr 1fr; transform: translate(-50%, -50%) scale(1); }
+        .modal img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+        .modal-body { padding: 26px; display: flex; flex-direction: column; }
+        .modal-body h3 { font-family: 'Inter', sans-serif; color: var(--primary); font-size: 20px; margin-bottom: 10px; }
+        .modal-body p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 16px; }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 5% 25px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        footer h2 { font-size: 24px; margin-bottom: 10px; }
+        footer p { color: #cbd5e1; max-width: 550px; margin: 0 auto 20px; font-size: 15px; }
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: white;
+            padding: 11px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .social-btn:hover { background: var(--accent-hover); }
+        .copyright {
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--primary);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 2000;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 820px) {
+            nav { display: none; }
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 35px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { margin: 0 auto 24px; }
+            .hero-btns, .hero-stats { justify-content: center; }
+            .modal.active { grid-template-columns: 1fr; max-height: 90vh; overflow-y: auto; }
+            .modal img { max-height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🚚 সারাদেশে ক্যাশ অন ডেলিভারি! ঢাকায় <span>৳৭০</span> | ঢাকার বাইরে <span>৳১৩০</span>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <span class="logo-title">Tohan</span>
+            <span class="logo-sub">GADGETS & HOME DECOR</span>
+        </a>
+        <nav>
+            <a href="#home">হোম</a>
+            <a href="#products">কালেকশন</a>
+            <a href="#features">কেন আমরা</a>
+            <a href="#reviews">রিভিউ</a>
+            <a href="#faq">প্রশ্নোত্তর</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="cart-btn" onclick="toggleCart(true)">
+                <i class="fas fa-shopping-bag"></i>
+                কার্ট <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div>
+            <span class="hero-tag">✨ প্রিমিয়াম গিফট ও অ্যাম্বিয়েন্ট লাইটিং</span>
+            <h1>আপনার রুম ও প্রিয়জনের সারপ্রাইজে নান্দনিক গ্যাজেট ও ডেকোর</h1>
+            <p>ইউনিক রোজ গিফট বক্স, 3D ক্রিস্টাল মুন ল্যাম্প, গ্যালাক্সি প্রজেক্টর এবং আধুনিক হোম ডেকোর—সবকিছু এক জায়গায়, সাশ্রয়ী মূল্যে ও দ্রুত ডেলিভারিতে।</p>
+            <div class="hero-btns">
+                <a href="#products" class="btn btn-primary">কালেকশন দেখুন <i class="fas fa-arrow-down"></i></a>
+                <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-facebook"></i> ফেসবুক পেজ
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><h3>৭+</h3><p>এক্সক্লুসিভ আইটেম</p></div>
+                <div class="stat"><h3>৳৭০</h3><p>ঢাকায় ডেলিভারি</p></div>
+                <div class="stat"><h3>৳১৩০</h3><p>ঢাকার বাইরে</p></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <!-- আপনার ব্যানার ইমেজটি banner.jpg নামে একই ফোল্ডারে রাখুন -->
+            <img src="banner.jpg" onerror="this.src='https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80'" alt="Tohan Gadgets & Home Decor">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="section-head">
+            <h2>আমাদের জনপ্রিয় কালেকশন</h2>
+            <p>আপনার পছন্দের গ্যাজেট বা গিফট আইটেমটি কার্টে যোগ করে সহজেই অর্ডার করুন</p>
+        </div>
+
+        <div class="controls">
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterProducts('all', this)">সব পণ্য (৭)</button>
+                <button class="tab-btn" onclick="filterProducts('gift', this)">গিফট বক্স</button>
+                <button class="tab-btn" onclick="filterProducts('lamp', this)">LED ল্যাম্প</button>
+                <button class="tab-btn" onclick="filterProducts('projector', this)">প্রজেকশন লাইট</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="পণ্য খুঁজুন (যেমন: Moon, Rose...)" oninput="renderProducts()">
+            </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features-bg">
+        <div class="section">
+            <div class="section-head">
+                <h2>কেন Tohan থেকে কিনবেন?</h2>
+                <p>মানসম্মত পণ্য এবং ঝামেলাহীন অর্ডার অভিজ্ঞতার নিশ্চয়তা</p>
+            </div>
+            <div class="grid-3">
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>যাচাইকৃত কোয়ালিটি</h3>
+                    <p>প্রতিটি ল্যাম্প ও গিফট বক্স ডেলিভারির আগে ভালোভাবে চেক করে পাঠানো হয়।</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>সাশ্রয়ী ডেলিভারি চার্জ</h3>
+                    <p>ঢাকার ভিতরে মাত্র ৭০ টাকা এবং ঢাকার বাইরে ১৩০ টাকায় ক্যাশ অন ডেলিভারি।</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-gift"></i>
+                    <h3>গিফট রেডি প্যাকেজিং</h3>
+                    <p>প্রিয়জনকে সরাসরি উপহার দেওয়ার মতো সুন্দর ও নিরাপদ প্যাকেজিং সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+        <div class="section-head">
+            <h2>কাস্টমারদের মতামত</h2>
+            <p>যারা আমাদের থেকে পণ্য নিয়েছেন তাদের কিছু বাস্তব অভিজ্ঞতা</p>
+        </div>
+        <div class="grid-3">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"3D Crystal Moon Ball ল্যাম্পটা বাস্তবে আরও বেশি সুন্দর! রাতের বেলা রুমে অসাধারণ একটা পরিবেশ তৈরি হয়।"</p>
+                <div class="reviewer">— সাদিয়া ইসলাম, ঢাকা</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Rose Jewelry Gift Box টা গিফট দেওয়ার পর খুবই পছন্দ করেছে। প্যাকেজিং আর ডেলিভারি দুটোই দারুণ ছিল।"</p>
+                <div class="reviewer">— তানভীর আহমেদ, চট্টগ্রাম</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Astronaut Galaxy Projector এর লাইটিং ইফেক্ট এক কথায় অসাধারণ! রিমোট দিয়ে সহজেই কন্ট্রোল করা যায়।"</p>
+                <div class="reviewer">— মেহেদী হাসান, সিলেট</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <div class="section-head">
+            <h2>সাধারণ জিজ্ঞাসা (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    ডেলিভারি চার্জ কত এবং কতদিন সময় লাগে? <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-a">
+                    ঢাকার ভিতরে ডেলিভারি চার্জ <strong>৭০ টাকা</strong> (১-২ দিন) এবং ঢাকার বাইরে ডেলিভারি চার্জ <strong>১৩০ টাকা</strong> (২-৪ দিন)।
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    ক্যাশ অন ডেলিভারি সুবিধা আছে কি? <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-a">
+                    জি, সারাদেশে ক্যাশ অন ডেলিভারি সুবিধা রয়েছে। পণ্য হাতে পেয়ে দেখে টাকা পরিশোধ করতে পারবেন।
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    কীভাবে অর্ডার কনফার্ম করব? <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-a">
+                    পছন্দের পণ্যগুলো কার্টে যোগ করে আপনার নাম, ফোন নম্বর ও ঠিকানা দিন। এরপর "মেসেঞ্জারে অর্ডার কনফার্ম করুন" বাটনে ক্লিক করলে অর্ডারের বিবরণ কপি হয়ে যাবে এবং আমাদের ফেসবুক পেজে চলে যাবে—সেখানে পেস্ট করে পাঠিয়ে দিন!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>Tohan — Gadgets & Home Decor</h2>
+        <p>নতুন কালেকশন ও অফার সম্পর্কে জানতে আমাদের ফেসবুক পেজে ফলো দিয়ে রাখুন।</p>
+        <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="social-btn">
+            <i class="fab fa-facebook-f"></i> Facebook.com/tohan.bd.shop
+        </a>
+        <div class="copyright">
+            &copy; 2026 Tohan Gadgets & Home Decor. সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-head">
+            <h3>আপনার কার্ট</h3>
+            <button class="close-btn" onclick="closeAll()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="drawer-foot">
+            <div class="form-group">
+                <input type="text" id="custName" placeholder="আপনার নাম">
+            </div>
+            <div class="form-group">
+                <input type="tel" id="custPhone" placeholder="মোবাইল নম্বর">
+            </div>
+            <div class="form-group">
+                <input type="text" id="custAddress" placeholder="সম্পূর্ণ ঠিকানা">
+            </div>
+            <div class="form-group">
+                <select id="deliveryArea" onchange="updateCartUI()">
+                    <option value="70">ঢাকার ভিতরে (৳৭০)</option>
+                    <option value="130">ঢাকার বাইরে (৳১৩০)</option>
+                </select>
+            </div>
+            <div class="summary-line"><span>পণ্যের মূল্য:</span> <span id="subTotal">৳0</span></div>
+            <div class="summary-line"><span>ডেলিভারি চার্জ:</span> <span id="delCharge">৳70</span></div>
+            <div class="summary-line summary-total"><span>সর্বমোট:</span> <span id="grandTotal">৳70</span></div>
+            <button class="btn-order" onclick="confirmOrder()">
+                <i class="fab fa-facebook-messenger"></i> মেসেঞ্জারে অর্ডার কনফার্ম করুন
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" id="quickModal">
+        <img id="mImg" src="" alt="">
+        <div class="modal-body">
+            <div style="display:flex; justify-content:space-between; align-items:start;">
+                <h3 id="mTitle"></h3>
+                <button class="close-btn" onclick="closeAll()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="prod-price-row" style="margin: 6px 0 12px;">
+                <span class="prod-price" id="mPrice"></span>
+                <span class="prod-old" id="mOld"></span>
+            </div>
+            <p id="mDesc"></p>
+            <div style="margin-top:auto; display:flex; gap:10px;">
+                <button class="btn-add" style="flex:1;" id="mAddBtn"><i class="fas fa-cart-plus"></i> কার্টে যোগ করুন</button>
+                <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="btn-view" title="ফেসবুকে মেসেজ দিন">
+                    <i class="fab fa-facebook-messenger"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                title: "Rose Jewelry Gift Box with Bow Necklace",
+                cat: "gift",
+                price: 850,
+                oldPrice: 1200,
+                badge: "Bestseller",
+                img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
+                desc: "বাটারফ্লাই/বো ডিজাইনের কিউট নেকলেস, ভেতরের গোলাপ ফুলের লেয়ার এবং মিররসহ ওপেনিং গিফট বক্সটি প্রিয়জনকে সারপ্রাইজ দিতে দারুণ এক গিফট আইটেম।"
+            },
+            {
+                id: 2,
+                title: "Rose Blooming Ring Gift Box",
+                cat: "gift",
+                price: 590,
+                oldPrice: 850,
+                badge: "Romantic",
+                img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+                desc: "গোলাপ ফুলের আকৃতির বক্স খুলে পাপড়ি মেলে ধরার মতো সারপ্রাইজ ওপেনিং এবং ভেতরে শাইনিং রিং রাখার জায়গাসহ প্রপোজ বা বিশেষ মুহূর্তে উপহার দেওয়ার দারুণ আইটেম।"
+            },
+            {
+                id: 3,
+                title: "Folding Wooden LED Book Lamp",
+                cat: "lamp",
+                price: 1150,
+                oldPrice: 1550,
+                badge: "Smart Lamp",
+                img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+                desc: "কাঠের কভার, USB রিচার্জেবল সুবিধা এবং ৩৬০ ডিগ্রি পর্যন্ত খুলে ফ্যান বা ল্যাম্পের মতো ব্যবহারযোগ্য ওয়ার্ম LED লাইটিংসহ পোর্টেবল ল্যাম্প।"
+            },
+            {
+                id: 4,
+                title: "3D Crystal Moon Ball Night Light",
+                cat: "lamp",
+                price: 650,
+                oldPrice: 950,
+                badge: "Trending",
+                img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=600&q=80",
+                desc: "নিখুঁত 3D লেজার খোদাই করা চাঁদের ডিজাইন, কাঠের LED বেস এবং সফট ওয়ার্ম আলোসহ এই ক্রিস্টাল ল্যাম্পটি বেডসাইড বা স্টাডি টেবিলের জন্য দারুণ।"
+            },
+            {
+                id: 5,
+                title: "3D Eagle Wing Projection Wall Light",
+                cat: "projector",
+                price: 990,
+                oldPrice: 1350,
+                badge: "Gaming Decor",
+                img: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80",
+                desc: "সহজ স্টিকার মাউন্ট, রিমোট কন্ট্রোল এবং দেওয়ালে ডানা মেলে ছড়িয়ে পড়া প্রজেকশন লাইটিংসহ ইগল ওয়াল ল্যাম্প। ডেস্ক ও গেমিং সেটআপের জন্য দারুণ।"
+            },
+            {
+                id: 6,
+                title: "Astronaut Moon & Galaxy Projector",
+                cat: "projector",
+                price: 1290,
+                oldPrice: 1750,
+                badge: "Hot Deal",
+                img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80",
+                desc: "রিমোট কন্ট্রোল, চাঁদ ও তারার প্রজেকশন এবং রঙিন নেবুলা লাইট ইফেক্টসহ এই অ্যাস্ট্রানট ল্যাম্পটি আপনার রুমকে মুহূর্তেই কসমিক পরিবেশে রূপ দেয়।"
+            },
+            {
+                id: 7,
+                title: "3D Acrylic Floral LED Night Lamp",
+                cat: "lamp",
+                price: 750,
+                oldPrice: 1050,
+                badge: "Gift Pack",
+                img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
+                desc: "টিউলিপ, গোলাপসহ নান্দনিক ফ্লোরাল ডিজাইন, গিফট ব্যাগ-বক্স প্যাকেজিং এবং সফট ওয়ার্ম LED আলো থাকা এই ল্যাম্পটি উপহারের জন্য দারুণ।"
+            }
+        ];
+
+        let currentCat = 'all';
+        let cart = [];
+
+        function renderProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productGrid');
+            const filtered = products.filter(p => {
+                const matchCat = currentCat === 'all' || p.cat === currentCat;
+                const matchText = p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#6b7280;">কোনো পণ্য পাওয়া যায়নি।</p>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="prod-img-wrap" onclick="openModal(${p.id})">
+                        <img src="${p.img}" alt="${p.title}">
+                        <span class="prod-badge">${p.badge}</span>
+                    </div>
+                    <div class="prod-body">
+                        <h3 class="prod-title">${p.title}</h3>
+                        <p class="prod-desc">${p.desc}</p>
+                        <div class="prod-price-row">
+                            <span class="prod-price">৳${p.price}</span>
+                            <span class="prod-old">৳${p.oldPrice}</span>
+                        </div>
+                        <div class="prod-actions">
+                            <button class="btn-add" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> কার্টে যোগ করুন</button>
+                            <button class="btn-view" onclick="openModal(${p.id})" title="বিস্তারিত দেখুন"><i class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function addToCart(id) {
+            const p = products.find(x => x.id === id);
+            const existing = cart.find(x => x.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ ...p, qty: 1 });
+            updateCartUI();
+            showToast(`"${p.title}" কার্টে যোগ হয়েছে!`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartCount').innerText = count;
+
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-bag" style="font-size:36px; margin-bottom:10px; opacity:0.3;"></i><p>আপনার কার্টটি বর্তমানে খালি।</p></div>`;
+            } else {
+                container.innerHTML = cart.map(i => `
+                    <div class="cart-item">
+                        <img src="${i.img}" alt="${i.title}">
+                        <div class="ci-info">
+                            <div class="ci-title">${i.title}</div>
+                            <div class="ci-price">৳${i.price} × ${i.qty} = ৳${i.price * i.qty}</div>
+                            <div class="ci-controls">
+                                <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+                                <span>${i.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const delCharge = parseInt(document.getElementById('deliveryArea').value);
+            document.getElementById('subTotal').innerText = `৳${subTotal}`;
+            document.getElementById('delCharge').innerText = `৳${delCharge}`;
+            document.getElementById('grandTotal').innerText = `৳${subTotal + delCharge}`;
+        }
+
+        function confirmOrder() {
+            if (cart.length === 0) { showToast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন!"); return; }
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const areaSelect = document.getElementById('deliveryArea');
+            const delCharge = parseInt(areaSelect.value);
+            const areaText = areaSelect.options[areaSelect.selectedIndex].text;
+            const subTotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            let msg = `অর্ডার (Tohan Shop)\n`;
+            msg += `------------------\n`;
+            cart.forEach((i, idx) => {
+                msg += `${idx + 1}. ${i.title} (${i.qty}টি) - ৳${i.price * i.qty}\n`;
+            });
+            msg += `------------------\n`;
+            msg += `পণ্যের মূল্য: ৳${subTotal}\n`;
+            msg += `ডেলিভারি (${areaText}): ৳${delCharge}\n`;
+            msg += `সর্বমোট: ৳${subTotal + delCharge}\n`;
+            if (name) msg += `নাম: ${name}\n`;
+            if (phone) msg += `ফোন: ${phone}\n`;
+            if (address) msg += `ঠিকানা: ${address}\n`;
+
+            navigator.clipboard.writeText(msg).then(() => {
+                showToast("অর্ডার বিবরণ কপি হয়েছে! মেসেঞ্জারে পেস্ট করুন।");
+                setTimeout(() => window.open("https://facebook.com/tohan.bd.shop", "_blank"), 900);
+            }).catch(() => {
+                window.open("https://facebook.com/tohan.bd.shop", "_blank");
+            });
+        }
+
+        function openModal(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('mImg').src = p.img;
+            document.getElementById('mTitle').innerText = p.title;
+            document.getElementById('mPrice').innerText = `৳${p.price}`;
+            document.getElementById('mOld').innerText = `৳${p.oldPrice}`;
+            document.getElementById('mDesc').innerText = p.desc;
+            document.getElementById('mAddBtn').onclick = () => { addToCart(p.id); closeAll(); };
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById('quickModal').classList.add('active');
+        }
+
+        function toggleCart(open) {
+            document.getElementById('overlay').classList.toggle('active', open);
+            document.getElementById('cartDrawer').classList.toggle('active', open);
+        }
+
+        function closeAll() {
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('cartDrawer').classList.remove('active');
+            document.getElementById('quickModal').classList.remove('active');
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            t.innerText = text;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
