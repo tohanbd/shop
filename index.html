@@ -525,9 +525,9 @@
             padding-top: 8px;
             margin-top: 6px;
         }
-        .btn-order {
+        .btn-whatsapp {
             width: 100%;
-            background: #1877f2;
+            background: #25d366;
             color: white;
             border: none;
             padding: 12px;
@@ -541,7 +541,7 @@
             justify-content: center;
             gap: 8px;
         }
-        .btn-order:hover { background: #1463c9; }
+        .btn-whatsapp:hover { background: #1ebe5d; }
 
         /* Quick View Modal */
         .modal {
@@ -574,6 +574,7 @@
         }
         footer h2 { font-size: 24px; margin-bottom: 10px; }
         footer p { color: #cbd5e1; max-width: 550px; margin: 0 auto 20px; font-size: 15px; }
+        .footer-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
         .social-btn {
             display: inline-flex;
             align-items: center;
@@ -587,6 +588,8 @@
             transition: background 0.2s;
         }
         .social-btn:hover { background: var(--accent-hover); }
+        .whatsapp-btn { background: #25d366; }
+        .whatsapp-btn:hover { background: #1ebe5d; }
         .copyright {
             margin-top: 35px;
             padding-top: 18px;
@@ -659,8 +662,8 @@
             <p>ইউনিক রোজ গিফট বক্স, 3D ক্রিস্টাল মুন ল্যাম্প, গ্যালাক্সি প্রজেক্টর এবং আধুনিক হোম ডেকোর—সবকিছু এক জায়গায়, সাশ্রয়ী মূল্যে ও দ্রুত ডেলিভারিতে।</p>
             <div class="hero-btns">
                 <a href="#products" class="btn btn-primary">কালেকশন দেখুন <i class="fas fa-arrow-down"></i></a>
-                <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="btn btn-outline">
-                    <i class="fab fa-facebook"></i> ফেসবুক পেজ
+                <a href="https://wa.me/8801817762211" target="_blank" class="btn btn-outline">
+                    <i class="fab fa-whatsapp"></i> WhatsApp অর্ডার
                 </a>
             </div>
             <div class="hero-stats">
@@ -670,8 +673,8 @@
             </div>
         </div>
         <div class="hero-visual">
-            <!-- আপনার ব্যানার ইমেজটি banner.jpg নামে একই ফোল্ডারে রাখুন -->
-            <img src="banner.jpg" onerror="this.src='https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80'" alt="Tohan Gadgets & Home Decor">
+            <!-- ব্যানার ইমেজটি banner.jpg নামে একই ফোল্ডারে রাখুন -->
+            <img src="banner.jpg" onerror="this.src='https://placehold.co/900x600/0f2342/ffffff?text=Tohan+Gadgets+%26+Decor'" alt="Tohan Gadgets & Home Decor">
         </div>
     </section>
 
@@ -777,7 +780,7 @@
                     কীভাবে অর্ডার কনফার্ম করব? <i class="fas fa-chevron-down"></i>
                 </button>
                 <div class="faq-a">
-                    পছন্দের পণ্যগুলো কার্টে যোগ করে আপনার নাম, ফোন নম্বর ও ঠিকানা দিন। এরপর "মেসেঞ্জারে অর্ডার কনফার্ম করুন" বাটনে ক্লিক করলে অর্ডারের বিবরণ কপি হয়ে যাবে এবং আমাদের ফেসবুক পেজে চলে যাবে—সেখানে পেস্ট করে পাঠিয়ে দিন!
+                    পছন্দের পণ্যগুলো কার্টে যোগ করে আপনার নাম, ফোন নম্বর ও ঠিকানা দিন। এরপর <strong>অর্ডার কনফার্ম করুন</strong> বাটনে ক্লিক করলে অর্ডারের বিবরণসহ সরাসরি WhatsApp ওপেন হবে।
                 </div>
             </div>
         </div>
@@ -786,12 +789,17 @@
     <!-- Footer -->
     <footer>
         <h2>Tohan — Gadgets & Home Decor</h2>
-        <p>নতুন কালেকশন ও অফার সম্পর্কে জানতে আমাদের ফেসবুক পেজে ফলো দিয়ে রাখুন।</p>
-        <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="social-btn">
-            <i class="fab fa-facebook-f"></i> Facebook.com/tohan.bd.shop
-        </a>
+        <p>নতুন কালেকশন ও অফার সম্পর্কে জানতে আমাদের ফেসবুক পেজে ফলো দিয়ে রাখুন বা WhatsApp-এ যোগাযোগ করুন।</p>
+        <div class="footer-btns">
+            <a href="https://wa.me/8801817762211" target="_blank" class="social-btn whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> WhatsApp: 01817762211
+            </a>
+            <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="social-btn">
+                <i class="fab fa-facebook-f"></i> Facebook.com/tohan.bd.shop
+            </a>
+        </div>
         <div class="copyright">
-            &copy; 2026 Tohan Gadgets & Home Decor. সর্বস্বত্ব সংরক্ষিত।
+            &copy; 2027 Tohan . সর্বস্বত্ব সংরক্ষিত।
         </div>
     </footer>
 
@@ -824,8 +832,9 @@
             <div class="summary-line"><span>পণ্যের মূল্য:</span> <span id="subTotal">৳0</span></div>
             <div class="summary-line"><span>ডেলিভারি চার্জ:</span> <span id="delCharge">৳70</span></div>
             <div class="summary-line summary-total"><span>সর্বমোট:</span> <span id="grandTotal">৳70</span></div>
-            <button class="btn-order" onclick="confirmOrder()">
-                <i class="fab fa-facebook-messenger"></i> মেসেঞ্জারে অর্ডার কনফার্ম করুন
+
+            <button class="btn-whatsapp" onclick="confirmWhatsAppOrder()">
+                <i class="fab fa-whatsapp"></i> অর্ডার কনফার্ম করুন
             </button>
         </div>
     </div>
@@ -845,8 +854,8 @@
             <p id="mDesc"></p>
             <div style="margin-top:auto; display:flex; gap:10px;">
                 <button class="btn-add" style="flex:1;" id="mAddBtn"><i class="fas fa-cart-plus"></i> কার্টে যোগ করুন</button>
-                <a href="https://facebook.com/tohan.bd.shop" target="_blank" class="btn-view" title="ফেসবুকে মেসেজ দিন">
-                    <i class="fab fa-facebook-messenger"></i>
+                <a href="https://wa.me/8801817762211" target="_blank" class="btn-view" title="WhatsApp-এ মেসেজ দিন">
+                    <i class="fab fa-whatsapp"></i>
                 </a>
             </div>
         </div>
@@ -856,6 +865,8 @@
     <div class="toast" id="toast"></div>
 
     <script>
+        const WHATSAPP_NUMBER = "8801817762211";
+
         const products = [
             {
                 id: 1,
@@ -864,7 +875,8 @@
                 price: 850,
                 oldPrice: 1200,
                 badge: "Bestseller",
-                img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80",
+                img: "rose-jewelry.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Rose+Jewelry+Box",
                 desc: "বাটারফ্লাই/বো ডিজাইনের কিউট নেকলেস, ভেতরের গোলাপ ফুলের লেয়ার এবং মিররসহ ওপেনিং গিফট বক্সটি প্রিয়জনকে সারপ্রাইজ দিতে দারুণ এক গিফট আইটেম।"
             },
             {
@@ -874,7 +886,8 @@
                 price: 590,
                 oldPrice: 850,
                 badge: "Romantic",
-                img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+                img: "rose-ring.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Rose+Ring+Box",
                 desc: "গোলাপ ফুলের আকৃতির বক্স খুলে পাপড়ি মেলে ধরার মতো সারপ্রাইজ ওপেনিং এবং ভেতরে শাইনিং রিং রাখার জায়গাসহ প্রপোজ বা বিশেষ মুহূর্তে উপহার দেওয়ার দারুণ আইটেম।"
             },
             {
@@ -884,7 +897,8 @@
                 price: 1150,
                 oldPrice: 1550,
                 badge: "Smart Lamp",
-                img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+                img: "book-lamp.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Wooden+Book+Lamp",
                 desc: "কাঠের কভার, USB রিচার্জেবল সুবিধা এবং ৩৬০ ডিগ্রি পর্যন্ত খুলে ফ্যান বা ল্যাম্পের মতো ব্যবহারযোগ্য ওয়ার্ম LED লাইটিংসহ পোর্টেবল ল্যাম্প।"
             },
             {
@@ -894,7 +908,8 @@
                 price: 650,
                 oldPrice: 950,
                 badge: "Trending",
-                img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=600&q=80",
+                img: "moon-lamp.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=3D+Moon+Ball",
                 desc: "নিখুঁত 3D লেজার খোদাই করা চাঁদের ডিজাইন, কাঠের LED বেস এবং সফট ওয়ার্ম আলোসহ এই ক্রিস্টাল ল্যাম্পটি বেডসাইড বা স্টাডি টেবিলের জন্য দারুণ।"
             },
             {
@@ -904,7 +919,8 @@
                 price: 990,
                 oldPrice: 1350,
                 badge: "Gaming Decor",
-                img: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80",
+                img: "eagle-light.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Eagle+Wing+Light",
                 desc: "সহজ স্টিকার মাউন্ট, রিমোট কন্ট্রোল এবং দেওয়ালে ডানা মেলে ছড়িয়ে পড়া প্রজেকশন লাইটিংসহ ইগল ওয়াল ল্যাম্প। ডেস্ক ও গেমিং সেটআপের জন্য দারুণ।"
             },
             {
@@ -914,7 +930,8 @@
                 price: 1290,
                 oldPrice: 1750,
                 badge: "Hot Deal",
-                img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80",
+                img: "astronaut-projector.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Astronaut+Projector",
                 desc: "রিমোট কন্ট্রোল, চাঁদ ও তারার প্রজেকশন এবং রঙিন নেবুলা লাইট ইফেক্টসহ এই অ্যাস্ট্রানট ল্যাম্পটি আপনার রুমকে মুহূর্তেই কসমিক পরিবেশে রূপ দেয়।"
             },
             {
@@ -924,7 +941,8 @@
                 price: 750,
                 oldPrice: 1050,
                 badge: "Gift Pack",
-                img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
+                img: "floral-lamp.jpg",
+                fallback: "https://placehold.co/600x450/f8f7f4/0f2342?text=Floral+LED+Lamp",
                 desc: "টিউলিপ, গোলাপসহ নান্দনিক ফ্লোরাল ডিজাইন, গিফট ব্যাগ-বক্স প্যাকেজিং এবং সফট ওয়ার্ম LED আলো থাকা এই ল্যাম্পটি উপহারের জন্য দারুণ।"
             }
         ];
@@ -949,7 +967,7 @@
             grid.innerHTML = filtered.map(p => `
                 <div class="product-card">
                     <div class="prod-img-wrap" onclick="openModal(${p.id})">
-                        <img src="${p.img}" alt="${p.title}">
+                        <img src="${p.img}" onerror="this.src='${p.fallback}'" alt="${p.title}">
                         <span class="prod-badge">${p.badge}</span>
                     </div>
                     <div class="prod-body">
@@ -1002,7 +1020,7 @@
             } else {
                 container.innerHTML = cart.map(i => `
                     <div class="cart-item">
-                        <img src="${i.img}" alt="${i.title}">
+                        <img src="${i.img}" onerror="this.src='${i.fallback}'" alt="${i.title}">
                         <div class="ci-info">
                             <div class="ci-title">${i.title}</div>
                             <div class="ci-price">৳${i.price} × ${i.qty} = ৳${i.price * i.qty}</div>
@@ -1023,8 +1041,7 @@
             document.getElementById('grandTotal').innerText = `৳${subTotal + delCharge}`;
         }
 
-        function confirmOrder() {
-            if (cart.length === 0) { showToast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন!"); return; }
+        function buildOrderMessage() {
             const name = document.getElementById('custName').value.trim();
             const phone = document.getElementById('custPhone').value.trim();
             const address = document.getElementById('custAddress').value.trim();
@@ -1045,18 +1062,21 @@
             if (name) msg += `নাম: ${name}\n`;
             if (phone) msg += `ফোন: ${phone}\n`;
             if (address) msg += `ঠিকানা: ${address}\n`;
+            return msg;
+        }
 
-            navigator.clipboard.writeText(msg).then(() => {
-                showToast("অর্ডার বিবরণ কপি হয়েছে! মেসেঞ্জারে পেস্ট করুন।");
-                setTimeout(() => window.open("https://facebook.com/tohan.bd.shop", "_blank"), 900);
-            }).catch(() => {
-                window.open("https://facebook.com/tohan.bd.shop", "_blank");
-            });
+        function confirmWhatsAppOrder() {
+            if (cart.length === 0) { showToast("আগে কার্টে অন্তত একটি পণ্য যোগ করুন!"); return; }
+            const msg = buildOrderMessage();
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank");
         }
 
         function openModal(id) {
             const p = products.find(x => x.id === id);
-            document.getElementById('mImg').src = p.img;
+            const mImg = document.getElementById('mImg');
+            mImg.src = p.img;
+            mImg.onerror = () => { mImg.src = p.fallback; };
             document.getElementById('mTitle').innerText = p.title;
             document.getElementById('mPrice').innerText = `৳${p.price}`;
             document.getElementById('mOld').innerText = `৳${p.oldPrice}`;
